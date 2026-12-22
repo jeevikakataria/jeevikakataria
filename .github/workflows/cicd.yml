@@ -1,15 +1,27 @@
- name: yaml-workflow
-  # You may pin to the exact commit or the version.
-  # uses: orieg/yaml-workflow@05fd2049b9457832519b322ef67070af62274e67
-  uses: orieg/yaml-workflow@v0.8.1
-  with:
-    # Path to workflow YAML file
-    workflow: 
-    # Parameters as name=value pairs (one per line)
-    params: # optional, default is 
-    # Output format (text, json, yaml)
-    format: # optional, default is text
-    # Python version to use
-    python-version: # optional, default is 3.12
-    # yaml-workflow version to install (e.g. 0.8.0). Empty = latest.
-    version: # optional, default is 
+name: Simple CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      name: Checkout repository code
+       uses: actions/checkout@v4
+
+      name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      name: Install dependencies
+        run: npm install
+
+      name: Run automated tests
+        run: npm test
+
+      name: Build Docker image locally
+        run: docker build -t my-portfolio-app:latest .
+
