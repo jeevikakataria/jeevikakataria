@@ -1,4 +1,4 @@
-- name: yaml-workflow
+ name: yaml-workflow
   # You may pin to the exact commit or the version.
   # uses: orieg/yaml-workflow@05fd2049b9457832519b322ef67070af62274e67
   uses: orieg/yaml-workflow@v0.8.1
